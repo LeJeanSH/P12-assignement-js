@@ -7,26 +7,24 @@ fetch(`data/${folderName}/products.json`)
   .then(data => {
     // Ensuite : Une fois que j'ai mis ma data, je filtre pour ne garder que le produit que je souhaite afficher
 function filtrer(data) {
-    let section = document.querySelectorAll("article")
+    let section = document.querySelector(".product-gallery")
     data.products.forEach(product => {
         if(productId == product.id){
-            let template = `<article class="product-layout" aria-labelledby="product-title">
-      <section class="product-gallery" aria-label="Images du produit">
-        <div class="product-main-image">
-          <img src="${product.thumbnail}" alt="iPhone 5s, vue principale">
+            let template = `<div class="product-main-image">
+          <img src="${product.thumbnail}" alt="${product.title}">
         </div>
         <div class="product-thumbnails" aria-label="Autres vues du produit">
-          <img src="data/smartphones/media/iphone-5s/1.webp" alt="iPhone 5s, vue 1">
-          <img src="data/smartphones/media/iphone-5s/2.webp" alt="iPhone 5s, vue 2">
-          <img src="data/smartphones/media/iphone-5s/3.webp" alt="iPhone 5s, vue 3">
+          <img src="${product.images[0]}" alt="${product.title}">
+          <img src="${product.images[1]}" alt="${product.title}">
+          <img src="${product.images[2]}" alt="${product.title}">
         </div>
       </section>
 
       <section class="product-summary">
-        <p class="product-brand">Apple</p>
-        <h1 id="product-title">iPhone 5s</h1>
+        <p class="product-brand">${product.brand}</p>
+        <h1 id="product-title">${product.title}</h1>
 
-        <div class="product-rating" aria-label="Note : 2,83 sur 5">
+        <div class="product-rating" aria-label="Note : ${product.rating} sur 5">
           <span class="rating-stars" aria-hidden="true">
             <i class="fa-solid fa-star"></i>
             <i class="fa-solid fa-star"></i>
@@ -34,12 +32,12 @@ function filtrer(data) {
             <i class="fa-regular fa-star"></i>
             <i class="fa-regular fa-star"></i>
           </span>
-          <span>2,83 / 5</span>
+          <span>${product.rating} / 5</span>
         </div>
 
-        <p class="product-price">199,99&nbsp;€</p>
-        <p class="product-availability"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock — 25 disponibles</p>
-        <p class="product-short-description">L’iPhone 5s est un smartphone classique, réputé pour son format compact et ses fonctionnalités avancées à sa sortie. Bien qu’il s’agisse d’un modèle ancien, il offre toujours une expérience utilisateur fiable.</p>
+        <p class="product-price">${product.price}€</p>
+        <p class="product-availability"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock — ${product.stock} disponibles</p>
+        <p class="product-short-description">${product.description}</p>
 
         <div class="product-purchase">
           <div class="product-quantity">
@@ -51,9 +49,7 @@ function filtrer(data) {
             Ajouter au panier
           </button>
         </div>
-        <p class="product-reference">Référence produit : 121</p>
-      </section>
-    </article>`
+        <p class="product-reference">Référence produit : ${product.id}</p>`
     section.innerHTML += template
         }
     });
